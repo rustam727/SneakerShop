@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNEAKER MOOD SHOP</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="mood-moderate">
+
+    <div id="live-background"></div>
+    <div class="overlay"></div>
+
+    <div class="content-wrapper">
+        <header>
+            <div class="logo">SNEAKER MOOD</div>
+            
+            <div class="controls-panel">
+                <div class="control-group">
+                    <button id="theme-toggle-btn">🌙 Темная</button>
+                </div>
+                <div class="control-group">
+                    <button class="mood-btn" data-mood="calm">Спокойное</button>
+                    <button class="mood-btn active" data-mood="moderate">Умеренное</button>
+                    <button class="mood-btn" data-mood="energetic">Энергичное</button>
+                </div>
+
+                <div class="cart-btn-wrapper" id="open-cart-btn">
+                    <button class="cart-trigger">🛒 Корзина</button>
+                    <span id="cart-count" class="cart-count">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero">
+                <h1>Твои кроссовки.<br>Твое настроение.</h1>
+                <p>Подбираем стиль под твой ритм жизни.</p>
+            </section>
+
+            <section class="catalog">
+                <h2>Популярные модели</h2>
+                <div class="grid">
+                    <div class="sneaker-card">
+                        <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500&q=80');"></div>
+                        <h3>Air Zoom Pegasus</h3>
+                        <p class="price">12990 ₽</p>
+                        <button class="buy-btn" data-name="Air Zoom Pegasus" data-price="12990">В корзину</button>
+                    </div>
+
+                    <div class="sneaker-card">
+                        <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80');"></div>
+                        <h3>Free Run 5.0</h3>
+                        <p class="price">9990 ₽</p>
+                        <button class="buy-btn" data-name="Free Run 5.0" data-price="9990">В корзину</button>
+                    </div>
+                    
+                     <div class="sneaker-card">
+                        <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&q=80');"></div>
+                        <h3>Metcon 7</h3>
+                        <p class="price">14490 ₽</p>
+                        <button class="buy-btn" data-name="Metcon 7" data-price="14490">В корзину</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="cart-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Ваша корзина</h2>
+            <div id="cart-items-container">
+                <p>Корзина пуста</p>
+            </div>
+            <div class="cart-total">
+                <h3>Итого: <span id="total-price">0</span> ₽</h3>
+            </div>
+            <button id="checkout-btn" class="checkout-btn">Перейти к оплате</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

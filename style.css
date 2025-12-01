@@ -1,0 +1,120 @@
+:root {
+    --bg-color: #ffffff;
+    --text-color: #1a1a1a;
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --accent-color: #007bff;
+    --overlay-opacity: 0.3;
+}
+
+body.dark-theme {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --card-bg: rgba(30, 30, 30, 0.8);
+    --overlay-opacity: 0.6;
+}
+
+body.mood-calm { --accent-color: #4db6ac; }
+body.mood-moderate { --accent-color: #007bff; }
+body.mood-energetic { --accent-color: #ff5722; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.5s, color 0.5s;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+#live-background {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2;
+    background-size: cover; background-position: center;
+    animation: breatheBackground 20s infinite alternate ease-in-out;
+    transition: background-image 0.8s ease-in-out;
+}
+
+.overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: black; opacity: var(--overlay-opacity); z-index: -1;
+    transition: opacity 0.5s;
+}
+.content-wrapper { position: relative; z-index: 1; }
+
+@keyframes breatheBackground {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+}
+
+header {
+    padding: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+    backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo { font-weight: 900; font-size: 1.5rem; letter-spacing: 2px; }
+.controls-panel { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
+.control-group { display: flex; align-items: center; gap: 8px; }
+
+button {
+    padding: 8px 15px; border: none; cursor: pointer; font-weight: bold; border-radius: 20px;
+    background: var(--card-bg); color: var(--text-color); transition: all 0.3s;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+.mood-btn.active { background: var(--accent-color); color: white; }
+
+/* --- НОВОЕ: СТИЛИ ДЛЯ КОРЗИНЫ --- */
+.cart-btn-wrapper { position: relative; }
+.cart-count {
+    position: absolute; top: -8px; right: -8px;
+    background: var(--accent-color); color: white;
+    font-size: 0.8rem; padding: 2px 6px; border-radius: 50%;
+    font-weight: bold;
+}
+
+main { padding: 50px 20px; max-width: 1200px; margin: auto; }
+.hero { text-align: center; margin-bottom: 60px; }
+.hero h1 { font-size: 3rem; font-weight: 900; margin-bottom: 20px; text-transform: uppercase; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+
+.sneaker-card {
+    background: var(--card-bg); padding: 20px; border-radius: 15px;
+    text-align: center; backdrop-filter: blur(5px);
+}
+.card-image { height: 180px; width: 100%; background-size: cover; border-radius: 10px; margin-bottom: 15px; }
+.price { font-weight: bold; font-size: 1.2rem; color: var(--accent-color); margin-bottom: 15px; }
+.buy-btn { width: 100%; background: var(--accent-color); color: white; }
+
+/* --- НОВОЕ: СТИЛИ ДЛЯ МОДАЛЬНОГО ОКНА --- */
+.modal {
+    display: none; /* Скрыто по умолчанию */
+    position: fixed; z-index: 100; left: 0; top: 0;
+    width: 100%; height: 100%; overflow: auto;
+    background-color: rgba(0,0,0,0.6); /* Темный фон сзади */
+    backdrop-filter: blur(5px);
+}
+.modal.hidden { display: none; }
+.modal.visible { display: flex; justify-content: center; align-items: center; }
+
+.modal-content {
+    background-color: var(--bg-color); color: var(--text-color);
+    padding: 30px; border-radius: 15px; width: 90%; max-width: 500px;
+    position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close-modal {
+    position: absolute; top: 15px; right: 20px; font-size: 28px; font-weight: bold; cursor: pointer;
+}
+.cart-item {
+    display: flex; justify-content: space-between; border-bottom: 1px solid #ddd; padding: 10px 0;
+}
+.cart-total { margin-top: 20px; text-align: right; font-size: 1.2rem; font-weight: bold; }
+.checkout-btn {
+    width: 100%; margin-top: 20px; background: #28a745; color: white; padding: 15px; font-size: 1.1rem;
+}
